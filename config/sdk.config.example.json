@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "comment": "Copy to local/sdk.config.json and adjust paths for your machine. local/ is gitignored. Relative paths are resolved from the SDK root.",
+  "firmware_repo_origin": "../DSO2512G-Firmware",
+  "firmware_checkout": "local/checkouts/fw-dev-02",
+  "emulator_repo_origin": "../DSO2512G-Emulator",
+  "emulator_checkout": "local/checkouts/emu-03",
+  "emulator_python": "../DSO2512G-Emulator/.venv/Scripts/python.exe",
+  "stock_body_path": "",
+  "xpack_gcc_dir": "local/toolchains/xpack-arm-none-eabi-gcc-14.2.1-1.1",
+  "build_tools_dir": "local/toolchains/xpack-windows-build-tools-4.4.1-3",
+  "posix_bin_dir": "C:/Program Files/Git/usr/bin",
+  "python_exe": "python",
+  "artifacts_dir": "local/artifacts",
+  "logs_dir": "local/logs",
+  "retained_builds": 10,
+  "default_board": "v10.1.1-iii",
+  "default_signal": "sine",
+  "future_integration": {
+    "usb_transport": {
+      "enabled": false,
+      "type": "tcp",
+      "host": "127.0.0.1",
+      "port": 0,
+      "protocol": "dso-v10-native-cdc",
+      "notes": "Reserved for EMU-04 virtual MUSB CDC TCP transport"
+    },
+    "gdb_server": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 3333,
+      "notes": "Reserved for future source-level GDB remote stub if exposed by emulator"
+    }
+  }
+}

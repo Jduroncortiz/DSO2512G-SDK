@@ -1,0 +1,33 @@
+# Local configuration, toolchains, isolated checkouts, generated stock-derived tables, and build artifacts
+local/
+*.local.json
+*.local.env
+
+# Compiled / binary / proprietary artifacts (never commit)
+*.bin
+*.elf
+*.map
+*.dis
+*.o
+*.su
+*.a
+*.exe
+*.bundle
+*.zip
+*.tar.gz
+*.ppm
+
+# Stock-derived generated C files (never commit)
+lcd_init_seq.c
+interp_tab_b.c
+gen_rom_table.c
+
+# IDE / Python / OS noise
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+compile_commands.json
+.vscode/c_cpp_properties.json
+.DS_Store
+Thumbs.db

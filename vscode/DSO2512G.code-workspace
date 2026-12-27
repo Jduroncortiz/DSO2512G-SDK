@@ -1,0 +1,121 @@
+{
+  "folders": [
+    {
+      "name": "DSO2512G-SDK",
+      "path": ".."
+    },
+    {
+      "name": "Firmware (Isolated SDK Checkout)",
+      "path": "../local/checkouts/fw-dev-02"
+    },
+    {
+      "name": "Emulator (Frozen EMU-03 Checkout)",
+      "path": "../local/checkouts/emu-03"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true
+    },
+    "C_Cpp.default.compileCommands": "${workspaceFolder:DSO2512G-SDK}/local/compile_commands.json",
+    "C_Cpp.default.compilerPath": "${workspaceFolder:DSO2512G-SDK}/local/toolchains/xpack-arm-none-eabi-gcc-14.2.1-1.1/bin/arm-none-eabi-gcc.exe",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm",
+    "C_Cpp.default.includePath": [
+      "${workspaceFolder:Firmware (Isolated SDK Checkout)}/v10_firmware/shared_f1c100s/include",
+      "${workspaceFolder:Firmware (Isolated SDK Checkout)}/v10_firmware/boards/v10_pcb1011",
+      "${workspaceFolder:Firmware (Isolated SDK Checkout)}/v10_firmware/targets/v10_app"
+    ],
+    "C_Cpp.default.defines": [
+      "__arm__"
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder:DSO2512G-SDK}/../DSO2512G-Emulator/.venv/Scripts/python.exe"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "DSO: Build V10 Standard",
+        "type": "shell",
+        "command": "python",
+        "args": [
+          "${workspaceFolder:DSO2512G-SDK}/scripts/build_firmware.py",
+          "--variant",
+          "standard"
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": ["$gcc"]
+      },
+      {
+        "label": "DSO: Build V10 DIAG",
+        "type": "shell",
+        "command": "python",
+        "args": [
+          "${workspaceFolder:DSO2512G-SDK}/scripts/build_firmware.py",
+          "--variant",
+          "diag"
+        ],
+        "group": "build",
+        "problemMatcher": ["$gcc"]
+      },
+      {
+        "label": "DSO: Clean Build V10 Standard",
+        "type": "shell",
+        "command": "python",
+        "args": [
+          "${workspaceFolder:DSO2512G-SDK}/scripts/build_firmware.py",
+          "--variant",
+          "standard",
+          "--clean"
+        ],
+        "group": "build",
+        "problemMatcher": ["$gcc"]
+      },
+      {
+        "label": "DSO: Run Emulator (Latest Standard)",
+        "type": "shell",
+        "command": "python",
+        "args": [
+          "${workspaceFolder:DSO2512G-SDK}/scripts/run_emulator.py",
+          "--variant",
+          "standard",
+          "--gui"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "DSO: Build and Run V10 Standard",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "DSO: Build V10 Standard",
+          "DSO: Run Emulator (Latest Standard)"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "DSO: Verify Environment",
+        "type": "shell",
+        "command": "powershell",
+        "args": [
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder:DSO2512G-SDK}/Setup_Development.ps1",
+          "-CheckOnly"
+        ],
+        "problemMatcher": []
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.cpptools",
+      "ms-python.python",
+      "ms-vscode.makefile-tools"
+    ]
+  }
+}
