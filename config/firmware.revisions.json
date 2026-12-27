@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "description": "Selectable firmware baselines and reference revisions for DSO2512G-SDK. Each entry points to an independent checkout or published artifact directory so switching baselines never overwrites personal modifications.",
+  "default_development_baseline": "fw-dev-03",
+  "revisions": [
+    {
+      "id": "fw-dev-03",
+      "label": "FW-DEV-03 (DSP, retained captures, math, FFT)",
+      "role": "development-baseline",
+      "branch": "feature/fw-dev-03-dsp-and-retained-captures",
+      "commit": "9519bd34a1fb32dd1e523419b0d5283b7499b1c1",
+      "parent_commit": "4ca66554f27b5f1d18714444e6fc3da88edf7b1b",
+      "checkout_path": "local/checkouts/fw-dev-03",
+      "published_artifacts_dir": "local/artifacts/published/fw-dev-03",
+      "expected_standard_size_bytes": 116812,
+      "expected_standard_sha256": "373f5c86ad515cf3cc19139a1fa926d9d950de6280bf2a67d5da5c48ca0d8409",
+      "expected_diag_size_bytes": 117092,
+      "expected_diag_sha256": "e4b7a7c4a8b41b10dbf15dcf94e478bc58413eb264f86576b3e0445902f6a3b2"
+    },
+    {
+      "id": "fw-dev-02",
+      "label": "FW-DEV-02 (navigation, cursors, #MEASX)",
+      "role": "reference",
+      "branch": "feature/fw-dev-02-navigation-and-measurements",
+      "commit": "4ca66554f27b5f1d18714444e6fc3da88edf7b1b",
+      "parent_commit": "591746c9cf0dbb9033dec453825698b6d98a0301",
+      "checkout_path": "local/checkouts/fw-dev-02",
+      "published_artifacts_dir": "local/artifacts/published/fw-dev-02",
+      "expected_standard_size_bytes": 104536,
+      "expected_standard_sha256": "b08f48c716fe59732ef829754f61882998900c44f297ccd051cd5330c15b0b8e",
+      "expected_diag_size_bytes": 104824,
+      "expected_diag_sha256": "25640a35e9374d99427170bb1fcaf9f6d17da76932306bfd762e3ceb0bef2b08"
+    },
+    {
+      "id": "r25-r1",
+      "label": "R25-R1 (frozen reference checkpoint)",
+      "role": "frozen-reference",
+      "branch": "v10-r25-r1",
+      "commit": "71749f3",
+      "checkout_path": "",
+      "published_artifacts_dir": "",
+      "expected_standard_size_bytes": 95884,
+      "expected_standard_sha256": "be175b31955efeea8025c774f6d10ee9dfbd61fd98f6a57218a668d1c598b80b",
+      "expected_diag_size_bytes": 96160,
+      "expected_diag_sha256": "b25a9bb0d543ecbd10e8f4a1d31a3b0b8c8e277139e1aa5020e5c9458548aeac",
+      "notes": "Frozen evaluation reference — never modify source checkout or binaries."
+    }
+  ]
+}

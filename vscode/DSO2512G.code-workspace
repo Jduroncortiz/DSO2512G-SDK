@@ -5,7 +5,11 @@
       "path": ".."
     },
     {
-      "name": "Firmware (Isolated SDK Checkout)",
+      "name": "Firmware (FW-DEV-03 Baseline)",
+      "path": "../local/checkouts/fw-dev-03"
+    },
+    {
+      "name": "Firmware (FW-DEV-02 Reference)",
       "path": "../local/checkouts/fw-dev-02"
     },
     {

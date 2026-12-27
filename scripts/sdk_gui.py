@@ -25,6 +25,8 @@ class SdkManagerApp:
         self.root.minsize(760, 520)
 
         self.cfg = load_config()
+        self.revisions = self._load_revisions()
+        self.rev_var = tk.StringVar(value="")
         self.fw_var = tk.StringVar(value=str(resolve_path(self.cfg.get("firmware_checkout", ""))))
         self.variant_var = tk.StringVar(value="standard")
         self.clean_var = tk.BooleanVar(value=False)
@@ -37,26 +39,58 @@ class SdkManagerApp:
         self.refresh_status()
         self.refresh_history()
 
+    def _load_revisions(self) -> list[dict]:
+        rev_file = SDK_ROOT / "config" / "firmware.revisions.json"
+        if not rev_file.is_file():
+            return []
+        try:
+            data = json.loads(rev_file.read_text(encoding="utf-8"))
+            return [r for r in data.get("revisions", []) if r.get("checkout_path")]
+        except Exception:
+            return []
+
+    def _on_revision_selected(self, _event=None) -> None:
+        sel = self.rev_var.get()
+        for r in self.revisions:
+            if r.get("label") == sel:
+                self.fw_var.set(str(resolve_path(r["checkout_path"])))
+                self.refresh_status()
+                return
+
     def _build_ui(self) -> None:
         top = ttk.LabelFrame(self.root, text="Environment & Source", padding=8)
         top.pack(fill="x", padx=10, pady=(8, 4))
 
-        ttk.Label(top, text="Firmware Checkout:").grid(row=0, column=0, sticky="w")
-        ttk.Entry(top, textvariable=self.fw_var, width=68).grid(row=0, column=1, sticky="ew", padx=6)
-        ttk.Button(top, text="Browse...", command=self._browse_fw).grid(row=0, column=2)
+        row = 0
+        if self.revisions:
+            ttk.Label(top, text="Firmware Baseline:").grid(row=row, column=0, sticky="w")
+            labels = [r["label"] for r in self.revisions]
+            rev_cb = ttk.Combobox(top, textvariable=self.rev_var, values=labels, state="readonly", width=65)
+            rev_cb.grid(row=row, column=1, columnspan=2, sticky="ew", padx=6)
+            rev_cb.bind("<<ComboboxSelected>>", self._on_revision_selected)
+            cur_fw = str(resolve_path(self.cfg.get("firmware_checkout", "")))
+            for r in self.revisions:
+                if str(resolve_path(r["checkout_path"])) == cur_fw:
+                    self.rev_var.set(r["label"])
+                    break
+            row += 1
+
+        ttk.Label(top, text="Firmware Checkout:").grid(row=row, column=0, sticky="w")
+        ttk.Entry(top, textvariable=self.fw_var, width=68).grid(row=row, column=1, sticky="ew", padx=6)
+        ttk.Button(top, text="Browse...", command=self._browse_fw).grid(row=row, column=2)
         top.columnconfigure(1, weight=1)
 
-        ttk.Label(top, text="Toolchain:").grid(row=1, column=0, sticky="w", pady=(4, 0))
-        ttk.Label(top, textvariable=self.status_tc).grid(row=1, column=1, columnspan=2, sticky="w", padx=6, pady=(4, 0))
+        ttk.Label(top, text="Toolchain:").grid(row=row + 1, column=0, sticky="w", pady=(4, 0))
+        ttk.Label(top, textvariable=self.status_tc).grid(row=row + 1, column=1, columnspan=2, sticky="w", padx=6, pady=(4, 0))
 
-        ttk.Label(top, text="Stock Input:").grid(row=2, column=0, sticky="w", pady=(2, 0))
-        ttk.Label(top, textvariable=self.status_in).grid(row=2, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
+        ttk.Label(top, text="Stock Input:").grid(row=row + 2, column=0, sticky="w", pady=(2, 0))
+        ttk.Label(top, textvariable=self.status_in).grid(row=row + 2, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
 
-        ttk.Label(top, text="Source Rev:").grid(row=3, column=0, sticky="w", pady=(2, 0))
-        ttk.Label(top, textvariable=self.status_fw).grid(row=3, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
+        ttk.Label(top, text="Source Rev:").grid(row=row + 3, column=0, sticky="w", pady=(2, 0))
+        ttk.Label(top, textvariable=self.status_fw).grid(row=row + 3, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
 
-        ttk.Label(top, text="Latest Binary:").grid(row=4, column=0, sticky="w", pady=(2, 0))
-        ttk.Label(top, textvariable=self.status_bin).grid(row=4, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
+        ttk.Label(top, text="Latest Binary:").grid(row=row + 4, column=0, sticky="w", pady=(2, 0))
+        ttk.Label(top, textvariable=self.status_bin).grid(row=row + 4, column=1, columnspan=2, sticky="w", padx=6, pady=(2, 0))
 
         ctrl = ttk.LabelFrame(self.root, text="Build & Run Controls", padding=8)
         ctrl.pack(fill="x", padx=10, pady=4)
