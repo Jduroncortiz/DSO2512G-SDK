@@ -15,6 +15,17 @@
       "notes": "Personal operator-owned firmware checkout. Edit C files here without touching reference checkouts."
     },
     {
+      "id": "fw-dev-03-r1-defect05",
+      "label": "FW-DEV-03-R1 + DEFECT-05 (preferred candidate, pending acceptance)",
+      "role": "preferred-candidate",
+      "branch": "feature/fw-dev-03-r1-defect05",
+      "commit": "d0ab6a5ae111a8479d5b6990d8a37947b459f6c7",
+      "parent_commit": "2ef22a2d26aed9c70c78d5d8ff7f665238c6aec9",
+      "checkout_path": "local/checkouts/fw-dev-03-r1-defect05-reference",
+      "published_artifacts_dir": "local/artifacts/published/fw-dev-03-r1-defect05",
+      "notes": "Cumulative DEFECT-05 candidate (menu probe text + missing glyphs). Pending final execution acceptance."
+    },
+    {
       "id": "fw-dev-03-r1",
       "label": "FW-DEV-03-R1 Reference (integration fixes, immutable)",
       "role": "reference",
