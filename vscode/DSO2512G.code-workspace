@@ -5,7 +5,11 @@
       "path": ".."
     },
     {
-      "name": "Firmware (FW-DEV-03 Baseline)",
+      "name": "Firmware (Operator Checkout - editable)",
+      "path": "../local/checkouts/fw-operator"
+    },
+    {
+      "name": "Firmware (FW-DEV-03 Reference)",
       "path": "../local/checkouts/fw-dev-03"
     },
     {

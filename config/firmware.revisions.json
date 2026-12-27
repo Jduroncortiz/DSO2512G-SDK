@@ -1,12 +1,23 @@
 {
   "schema_version": 1,
   "description": "Selectable firmware baselines and reference revisions for DSO2512G-SDK. Each entry points to an independent checkout or published artifact directory so switching baselines never overwrites personal modifications.",
-  "default_development_baseline": "fw-dev-03",
+  "default_development_baseline": "fw-operator",
   "revisions": [
     {
+      "id": "fw-operator",
+      "label": "Operator Checkout (editable, based on FW-DEV-03)",
+      "role": "operator-editable",
+      "branch": "operator/main",
+      "commit": "9519bd34a1fb32dd1e523419b0d5283b7499b1c1",
+      "parent_commit": "4ca66554f27b5f1d18714444e6fc3da88edf7b1b",
+      "checkout_path": "local/checkouts/fw-operator",
+      "published_artifacts_dir": "",
+      "notes": "Personal operator-owned firmware checkout. Edit C files here without touching reference checkouts."
+    },
+    {
       "id": "fw-dev-03",
-      "label": "FW-DEV-03 (DSP, retained captures, math, FFT)",
-      "role": "development-baseline",
+      "label": "FW-DEV-03 Reference (read-only baseline)",
+      "role": "reference",
       "branch": "feature/fw-dev-03-dsp-and-retained-captures",
       "commit": "9519bd34a1fb32dd1e523419b0d5283b7499b1c1",
       "parent_commit": "4ca66554f27b5f1d18714444e6fc3da88edf7b1b",
@@ -19,7 +30,7 @@
     },
     {
       "id": "fw-dev-02",
-      "label": "FW-DEV-02 (navigation, cursors, #MEASX)",
+      "label": "FW-DEV-02 Reference (navigation, cursors, #MEASX)",
       "role": "reference",
       "branch": "feature/fw-dev-02-navigation-and-measurements",
       "commit": "4ca66554f27b5f1d18714444e6fc3da88edf7b1b",
