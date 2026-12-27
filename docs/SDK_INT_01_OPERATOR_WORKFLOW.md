@@ -1,57 +1,64 @@
 # SDK-INT-01 — Integrated Operator Workflow
 
-## 1. Isolated Operator Checkout
+## 1. Edit Personal C Source
 
-Personal firmware edits now happen in a dedicated, operator-owned checkout so reference baselines stay untouched:
+Edit firmware C files inside your dedicated operator checkout (never edit reference checkouts):
 
-- **Editable operator checkout:** `local/checkouts/fw-operator` (branch `operator/main`, based on `FW-DEV-03` @ `9519bd34a1fb32dd1e523419b0d5283b7499b1c1`)
-- **Preserved reference checkouts (do not edit):**
-  - `local/checkouts/fw-dev-03` (`9519bd34a1fb32dd1e523419b0d5283b7499b1c1`)
-  - `local/checkouts/fw-dev-02` (`4ca66554f27b5f1d18714444e6fc3da88edf7b1b`)
-- Both `local/sdk.config.json` and `vscode/DSO2512G.code-workspace` now default to `fw-operator`.
-- The Tkinter manager (`Launch_Manager.bat`) lists **Operator Checkout (editable, based on FW-DEV-03)** first in its baseline selector dropdown.
+- **Editable operator checkout:** `local/checkouts/fw-operator` (branch `operator/main`, based on FW-DEV-03 `9519bd34a1fb32dd1e523419b0d5283b7499b1c1`)
+- **Preserved references:** `local/checkouts/fw-dev-03`, `local/checkouts/fw-dev-02`, and frozen `r25-r1`
+- Open the multi-root workspace with `Open_Workspace.bat` (opens `vscode/DSO2512G.code-workspace` with `fw-operator` first).
 
-### Updating your operator checkout when a new baseline arrives
+## 2. Compile Firmware
 
+- **Standard build:** `Build_V10.bat` (or `Build` in `Launch_Manager.bat`)
+- **DIAG build (`-DV10_DIAG`):** `Build_V10_DIAG.bat`
+- **Clean build:** `Clean_Build.bat`
+- **Build & launch:** `Build_And_Run.bat` (never launches stale firmware if compilation fails)
+- Artifacts (BIN, ELF, MAP, symbols, logs, `SHA256SUMS`, `BUILD_MANIFEST.json`, `compile_commands.json`) are saved under `local/artifacts/build_<timestamp>_<variant>_<commit>_<clean|dirty>/`.
+
+## 3. Select an Emulator Revision
+
+Configured in `config/emulator.revisions.json`:
+
+| ID | Tag | Commit | Path |
+|---|---|---|---|
+| `int-01` (default) | `int-01-checkpoint` | `ef6133f` | `local/checkouts/emu-int-01` |
+| `emu-03` (reference) | `emu-03-checkpoint` | `828ac85` | `local/checkouts/emu-03` |
+
+Switch per run with `--emulator-dir`:
 ```powershell
-# 1. Commit or keep your edits on operator/main
-git -C local\checkouts\fw-operator status
+python scripts\run_emulator.py --variant standard --emulator-dir local\checkouts\emu-03 --gui
+```
+Or permanently in `local/sdk.config.json` (`"emulator_checkout"`).
 
-# 2. Import the new accepted baseline into a NEW reference checkout (never overwrite fw-dev-03)
-# 3. Fetch and merge/rebase inside fw-operator when ready:
-git -C local\checkouts\fw-operator fetch ..\fw-dev-03-r1 HEAD:refs/heads/upstream-fw-dev-03-r1
-git -C local\checkouts\fw-operator merge upstream-fw-dev-03-r1
+## 4. Launch the Native LCD Emulator
+
+- GUI (Instrument View + Debugger + virtual front panel including K15 RUN/STOP + USB Console):
+  ```powershell
+  .\Run_Emulator.bat
+  ```
+- Headless capture with screenshot and log:
+  ```powershell
+  python scripts\run_emulator.py --variant standard --signal sine --max-insns 12000000 --trace-level uart-only --permissive-mmio --screenshot local\logs\screen.ppm
+  ```
+
+## 5. Access Virtual USB (Loopback TCP Bridge)
+
+When running `int-01-checkpoint` (`ef6133f`), the loopback TCP USB bridge binds strictly to `127.0.0.1:15120` (ASCII line protocol, serialized over `VirtualUsbHost` -> `UsbMusbPeripheral` -> firmware):
+```powershell
+C:\GitHub\DSO2512G-Emulator\.venv\Scripts\python.exe local\checkouts\emu-int-01\examples\usb_client_demo.py --host 127.0.0.1 --port 15120
 ```
 
-## 2. Emulator Revision Selection
+## 6. Preserve Personal Modifications & FW-DEV-03-R1 Plan
 
-`scripts/run_emulator.py` supports selecting any isolated emulator checkout via `--emulator-dir <path>` or setting `"emulator_checkout"` in `local/sdk.config.json`.
+- Always commit or keep personal edits on `operator/main` inside `local/checkouts/fw-operator`.
+- The SDK never stashes, resets, or overwrites your source changes.
+- When Claude delivers the accepted **FW-DEV-03-R1** bundle:
+  1. Import into a **separate** checkout `local/checkouts/fw-dev-03-r1` (never overwrite `fw-dev-03` or `fw-operator`).
+  2. Compile clean Standard and DIAG targets via `scripts/build_firmware.py --firmware local/checkouts/fw-dev-03-r1 --clean --publish fw-dev-03-r1`.
+  3. Record BIN/ELF SHA-256 hashes, stack/linker constraints, MAP, symbols, logs, and manifests under `local/artifacts/published/fw-dev-03-r1/`.
+  4. Merge into `fw-operator` only when you explicitly choose to do so.
 
-Observed checkpoints in `C:\GitHub\DSO2512G-Emulator` (read-only audit; active branch never modified):
+## 7. Unicorn Dependency Note
 
-| Tag | Commit | Summary |
-|---|---|---|
-| `emu-03-checkpoint` | `828ac85` | Current SDK default (`local/checkouts/emu-03`) — FPGA acquisition state machine, dual-channel signal lab |
-| `emu-04-r1-checkpoint` | `9c1b774` | Loopback TCP USB bridge, example client, SDK contract, RMS characterization |
-| `emu-04-r2-checkpoint` | `62999ec` | Live FW-DEV-03 verification, WAV3/MEASX/MATH/FFT/retention transcripts |
-
-To test against another checkpoint without disturbing EMU-04's working tree, clone detached into `local/checkouts/<tag>` and pass `--emulator-dir local\checkouts\<tag>` to `scripts/run_emulator.py`.
-
-## 3. Unicorn Dependency-Version Discrepancy (Resolved / Documented)
-
-- `C:\GitHub\DSO2512G-Emulator\requirements.txt` pins **`unicorn==2.1.1`**.
-- `importlib.metadata.version("unicorn")` in the shared emulator `.venv` confirms **`2.1.1`** is actually installed (`capstone==5.0.3`, `pyelftools==0.31`, `pytest==9.1.1`).
-- At runtime, `unicorn.__version__` prints **`2.1.0`** because of an upstream Unicorn 2.1.1 packaging quirk where the Python attribute was not bumped.
-- **No environment change was made or needed** — the shared emulator `.venv` was never modified.
-
-## 4. FW-DEV-03-R1 Status
-
-As of 2026-12-27, no `FW-DEV-03-R1` bundle is present under `C:\Projects\2026_06_Home_lab_electronics\data\native-tests\files_dso\development\preservation\` (latest delivered folder is `FWDEV03_20261227`). When Claude delivers an accepted corrective bundle, import it into a new isolated checkout (`local/checkouts/fw-dev-03-r1`) and register it in `config/firmware.revisions.json` without modifying `fw-operator`.
-
-## 5. Preserved SDK-01A & Integration Artifacts
-
-- `local/sdk-01.bundle` (`f69c917`, SHA-256 `7feefe2d61c1babf3aff133d36fabb32d3739f0091e772ae9e530c98934828a7`)
-- `local/sdk-01a.bundle` (`398dadf`, SHA-256 `3d6e8c4496c81460063fe13708fb0161d5eac32d075abbd3da1a3a7b88e49956`)
-- `local/artifacts/published/fw-dev-02/` (Standard & DIAG, verified exact vs `HASHES.txt`)
-- `local/artifacts/published/fw-dev-03/` (Standard & DIAG, verified exact vs `HASHES.txt`)
-- `local/integration/INT-01/` (6 FW-INT-01 reports + `INVENTORY.md` + `INVENTORY.json`)
+`requirements.txt` pins `unicorn==2.1.1` and `importlib.metadata.version("unicorn")` confirms **`2.1.1`** is installed in the shared emulator `.venv` (`capstone==5.0.3`, `pyelftools==0.31`, `pytest==9.1.1`). Runtime `unicorn.__version__` prints `2.1.0` due to an upstream Unicorn 2.1.1 packaging quirk. No environment changes were made.

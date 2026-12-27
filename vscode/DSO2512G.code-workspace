@@ -17,7 +17,11 @@
       "path": "../local/checkouts/fw-dev-02"
     },
     {
-      "name": "Emulator (Frozen EMU-03 Checkout)",
+      "name": "Emulator (INT-01 Accepted)",
+      "path": "../local/checkouts/emu-int-01"
+    },
+    {
+      "name": "Emulator (EMU-03 Reference)",
       "path": "../local/checkouts/emu-03"
     }
   ],

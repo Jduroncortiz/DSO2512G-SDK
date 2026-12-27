@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "Selectable isolated emulator checkouts for DSO2512G-SDK.",
+  "default_emulator": "int-01",
+  "revisions": [
+    {
+      "id": "int-01",
+      "label": "INT-01 Accepted (GPIO K15 RUN/STOP + TCP USB bridge)",
+      "role": "accepted-integration",
+      "branch": "feature/int-01-operator-ready",
+      "tag": "int-01-checkpoint",
+      "commit": "ef6133f54dd6bbd1ba24ce77f0e22f988e35ab96",
+      "checkout_path": "local/checkouts/emu-int-01",
+      "usb_tcp_default_host": "127.0.0.1",
+      "usb_tcp_default_port": 15120
+    },
+    {
+      "id": "emu-03",
+      "label": "EMU-03 Reference (frozen acquisition baseline)",
+      "role": "frozen-reference",
+      "branch": "feature/emu-03-functional-acquisition",
+      "tag": "emu-03-checkpoint",
+      "commit": "828ac85fa677877802ed8052a21e91b2ca061ed1",
+      "checkout_path": "local/checkouts/emu-03"
+    }
+  ]
+}
