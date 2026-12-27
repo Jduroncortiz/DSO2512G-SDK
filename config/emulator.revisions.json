@@ -1,12 +1,23 @@
 {
   "schema_version": 1,
   "description": "Selectable isolated emulator checkouts for DSO2512G-SDK.",
-  "default_emulator": "int-01-final",
+  "default_emulator": "int-01-r1",
   "revisions": [
     {
-      "id": "int-01-final",
-      "label": "INT-01 Final Accepted (GPIO menu, FFT RECT 256, M OP A-B, TCP WAV3)",
+      "id": "int-01-r1",
+      "label": "INT-01 R1 Verified (preferred — DEFECT-03/04, WAV3 DEC, client update)",
       "role": "accepted-integration",
+      "branch": "feature/int-01-operator-ready",
+      "tag": "int-01-r1-checkpoint",
+      "commit": "418387faab56a466306307113e90d4a32155f521",
+      "checkout_path": "local/checkouts/emu-int-01-r1",
+      "usb_tcp_default_host": "127.0.0.1",
+      "usb_tcp_default_port": 15120
+    },
+    {
+      "id": "int-01-final",
+      "label": "INT-01 Final (GPIO menu, FFT RECT 256, M OP A-B, TCP WAV3)",
+      "role": "reference",
       "branch": "feature/int-01-operator-ready",
       "tag": "int-01-final-checkpoint",
       "commit": "44be9466434afd5b2358d8a3579bb43262a58a7e",

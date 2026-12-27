@@ -25,7 +25,11 @@
       "path": "../local/checkouts/fw-dev-02"
     },
     {
-      "name": "Emulator (INT-01 Final Accepted)",
+      "name": "Emulator (INT-01 R1 Preferred)",
+      "path": "../local/checkouts/emu-int-01-r1"
+    },
+    {
+      "name": "Emulator (INT-01 Final Reference)",
       "path": "../local/checkouts/emu-int-01-final"
     },
     {
