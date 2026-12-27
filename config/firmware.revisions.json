@@ -15,6 +15,17 @@
       "notes": "Personal operator-owned firmware checkout. Edit C files here without touching reference checkouts."
     },
     {
+      "id": "fw-dev-03-r1",
+      "label": "FW-DEV-03-R1 Reference (integration fixes, immutable)",
+      "role": "reference",
+      "branch": "feature/fw-dev-03-r1-integration-fixes",
+      "commit": "2ef22a2d26aed9c70c78d5d8ff7f665238c6aec9",
+      "parent_commit": "2ded799",
+      "checkout_path": "local/checkouts/fw-dev-03-r1-reference",
+      "published_artifacts_dir": "local/artifacts/published/fw-dev-03-r1",
+      "notes": "Immutable R1 reference imported from fw-dev-03-r1-integration-fixes.bundle."
+    },
+    {
       "id": "fw-dev-03",
       "label": "FW-DEV-03 Reference (read-only baseline)",
       "role": "reference",

@@ -9,6 +9,10 @@
       "path": "../local/checkouts/fw-operator"
     },
     {
+      "name": "Firmware (FW-DEV-03-R1 Reference)",
+      "path": "../local/checkouts/fw-dev-03-r1-reference"
+    },
+    {
       "name": "Firmware (FW-DEV-03 Reference)",
       "path": "../local/checkouts/fw-dev-03"
     },
@@ -17,7 +21,11 @@
       "path": "../local/checkouts/fw-dev-02"
     },
     {
-      "name": "Emulator (INT-01 Accepted)",
+      "name": "Emulator (INT-01 Final Accepted)",
+      "path": "../local/checkouts/emu-int-01-final"
+    },
+    {
+      "name": "Emulator (INT-01 Previous)",
       "path": "../local/checkouts/emu-int-01"
     },
     {
