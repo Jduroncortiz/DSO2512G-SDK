@@ -9,7 +9,8 @@
 | **FW-DEV-03-R1 reference** | `local/checkouts/fw-dev-03-r1-reference` | `feature/fw-dev-03-r1-integration-fixes` | `2ef22a2d26aed9c70c78d5d8ff7f665238c6aec9` |
 | **FW-DEV-03 reference** | `local/checkouts/fw-dev-03` | `feature/fw-dev-03-dsp-and-retained-captures` | `9519bd34a1fb32dd1e523419b0d5283b7499b1c1` |
 | **FW-DEV-02 reference** | `local/checkouts/fw-dev-02` | `feature/fw-dev-02-navigation-and-measurements` | `4ca66554f27b5f1d18714444e6fc3da88edf7b1b` |
-| **Emulator (preferred default)** | `local/checkouts/emu-int-01-r1` | `int-01-r1-checkpoint` | `418387faab56a466306307113e90d4a32155f521` |
+| **Emulator (preferred default)** | `local/checkouts/emu-int-01-cumulative-final` | `int-01-cumulative-final` | `0d0634240f298a63aab1221854bb8e3d0fec0bfd` |
+| **Emulator (previous R1)** | `local/checkouts/emu-int-01-r1` | `int-01-r1-checkpoint` | `418387faab56a466306307113e90d4a32155f521` |
 | **Emulator (previous final)** | `local/checkouts/emu-int-01-final` | `int-01-final-checkpoint` | `44be9466434afd5b2358d8a3579bb43262a58a7e` |
 | **Emulator (previous INT-01)** | `local/checkouts/emu-int-01` | `int-01-checkpoint` | `ef6133f54dd6bbd1ba24ce77f0e22f988e35ab96` |
 | **Emulator (EMU-03 reference)** | `local/checkouts/emu-03` | `emu-03-checkpoint` | `828ac85fa677877802ed8052a21e91b2ca061ed1` |
@@ -30,7 +31,7 @@
 1. **Edit personal C source:** run `Open_Workspace.bat` and edit inside `local/checkouts/fw-operator/v10_firmware/`.
 2. **Compile:** run `Build_V10.bat`, `Build_V10_DIAG.bat`, `Clean_Build.bat`, or use `Launch_Manager.bat` (Tkinter GUI).
 3. **Run in emulator:** run `Run_Emulator.bat` or `Build_And_Run.bat` (never launches stale firmware on build failure).
-4. **Access virtual USB (loopback TCP):** `127.0.0.1:15120` using `local\checkouts\emu-int-01-r1\examples\usb_client_demo.py --host 127.0.0.1 --port 15120`.
+4. **Access virtual USB (loopback TCP):** `127.0.0.1:15120` using `local\checkouts\emu-int-01-cumulative-final\examples\usb_client_demo.py --host 127.0.0.1 --port 15120`.
 5. **Switch emulator revision:** pass `--emulator-dir local\checkouts\<name>` to `scripts/run_emulator.py` or update `"emulator_checkout"` in `local/sdk.config.json`.
 
 ## 4. Optional Operator-Controlled Upgrade to `d0ab6a5` (Preserves Personal Edits)
