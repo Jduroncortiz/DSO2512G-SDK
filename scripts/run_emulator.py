@@ -10,7 +10,37 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sdk_common import load_config, resolve_path, sha256_file
+from sdk_common import SDK_ROOT, load_config, resolve_path, sha256_file
+
+
+def load_profile(profile_id: str, cfg: dict, artifacts_dir: Path) -> tuple[Path, str | None, dict]:
+    prof_file = SDK_ROOT / "config" / "launch.profiles.json"
+    if not prof_file.is_file():
+        raise FileNotFoundError(f"Launch profiles file not found: {prof_file}")
+    data = json.loads(prof_file.read_text(encoding="utf-8"))
+    for p in data.get("profiles", []):
+        if p.get("id") == profile_id:
+            if p.get("use_latest"):
+                fw_path, sha = resolve_latest_firmware(artifacts_dir, p["use_latest"])
+                return fw_path, sha, p
+            if p.get("artifact_path"):
+                fw_path = resolve_path(p["artifact_path"])
+                if not fw_path.is_file():
+                    raise FileNotFoundError(f"Profile '{profile_id}' artifact missing: {fw_path}")
+                return fw_path, p.get("expected_sha256"), p
+            if p.get("config_path_key"):
+                raw = cfg.get(p["config_path_key"], "")
+                if not raw:
+                    raise ValueError(
+                        f"Profile '{profile_id}' requires '{p['config_path_key']}' in local/sdk.config.json."
+                    )
+                fw_path = resolve_path(raw)
+                if not fw_path.is_file():
+                    raise FileNotFoundError(f"Profile '{profile_id}' binary not found: {fw_path}")
+                return fw_path, p.get("expected_sha256"), p
+            raise ValueError(f"Profile '{profile_id}' has no firmware source defined.")
+    avail = [p.get("id") for p in data.get("profiles", [])]
+    raise ValueError(f"Unknown launch profile '{profile_id}'. Available: {', '.join(avail)}")
 
 
 def resolve_latest_firmware(artifacts_dir: Path, variant: str | None = None) -> tuple[Path, str | None]:
@@ -37,6 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("firmware", nargs="?", help="Path to .bin/.elf (defaults to latest SDK build)")
     parser.add_argument("--config", type=Path, default=None)
     parser.add_argument("--variant", choices=["standard", "diag"], default=None, help="Select latest build variant")
+    parser.add_argument("--profile", default=None, help="Launch profile ID from config/launch.profiles.json")
     parser.add_argument("--gui", action="store_true", help="Launch emulator Tkinter GUI")
     parser.add_argument("--board", default=None, help="Board profile (default from config)")
     parser.add_argument("--signal", choices=["sine", "dc"], default=None, help="Virtual signal source")
@@ -65,7 +96,11 @@ def main(argv: list[str] | None = None) -> int:
         raise FileNotFoundError(f"Emulator Python venv executable not found: {emu_py}")
 
     expected_sha = args.sha256
-    if args.firmware:
+    prof_meta: dict = {}
+    if args.profile:
+        fw_path, prof_sha, prof_meta = load_profile(args.profile, cfg, artifacts_dir)
+        expected_sha = expected_sha or prof_sha
+    elif args.firmware:
         fw_path = Path(args.firmware).resolve()
         if not fw_path.is_file():
             raise FileNotFoundError(f"Firmware file not found: {fw_path}")
@@ -78,23 +113,29 @@ def main(argv: list[str] | None = None) -> int:
             f"Firmware SHA-256 mismatch for {fw_path}:\n  got:      {actual_sha}\n  expected: {expected_sha}"
         )
 
-    board = args.board or cfg.get("default_board", "v10.1.1-iii")
-    signal = args.signal or cfg.get("default_signal", "sine")
+    board = args.board or prof_meta.get("board") or cfg.get("default_board", "v10.1.1-iii")
+    signal = args.signal or prof_meta.get("signal") or cfg.get("default_signal", "sine")
+    permissive = args.permissive_mmio or bool(prof_meta.get("permissive_mmio", False))
+    trace_level = args.trace_level if args.trace_level != "uart-only" else prof_meta.get("trace_level", "uart-only")
 
     cmd = [str(emu_py), "-m", "dso_emu"]
     if args.gui:
         cmd.extend([str(fw_path), "--gui", "--board", board])
+        if permissive:
+            cmd.append("--permissive-mmio")
+        if expected_sha:
+            cmd.extend(["--sha256", expected_sha])
     else:
         cmd.extend([
             str(fw_path),
             "--board", board,
             "--signal", signal,
             "--max-insns", str(args.max_insns),
-            "--trace-level", args.trace_level,
+            "--trace-level", trace_level,
         ])
         if expected_sha:
             cmd.extend(["--sha256", expected_sha])
-        if args.permissive_mmio:
+        if permissive:
             cmd.append("--permissive-mmio")
         if args.disasm:
             cmd.append("--disasm")

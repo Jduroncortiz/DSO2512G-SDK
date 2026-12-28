@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "description": "Verified emulator launch profiles for DSO2512G-SDK v0.1.0. Proprietary firmware paths are resolved from gitignored local/sdk.config.json or published local artifacts — never committed.",
+  "profiles": [
+    {
+      "id": "factory-v205",
+      "label": "Factory V2.0.5-III (unmodified stock body)",
+      "track": "factory-reference",
+      "config_path_key": "stock_body_path",
+      "expected_size_bytes": 648160,
+      "expected_sha256": "34ea72acf71454fb8a9170666cfd148e84dbccf53305fc79a118c25b59f6be9a",
+      "board": "v10.1.1-iii",
+      "signal": "sine",
+      "permissive_mmio": true,
+      "trace_level": "uart-only"
+    },
+    {
+      "id": "stock-r8.1",
+      "label": "Modified-Stock R8.1 (application image)",
+      "track": "modified-stock",
+      "config_path_key": "stock_r8_1_path",
+      "expected_size_bytes": 658592,
+      "expected_sha256": "033aa815bafd6924f9a089df3c14e5eedb47b7460b867003c104add901219c9c",
+      "board": "v10.1.1-iii",
+      "signal": "sine",
+      "permissive_mmio": true,
+      "trace_level": "uart-only"
+    },
+    {
+      "id": "native-defect05",
+      "label": "Native FW-DEV-03-R1 + DEFECT-05 (d0ab6a5)",
+      "track": "native",
+      "artifact_path": "local/artifacts/published/fw-dev-03-r1-defect05/v10_app.bin",
+      "expected_size_bytes": 117456,
+      "expected_sha256": "c7b2f30f07db2781157dce573e17eef23d367eb7b11ee9abf521a78679544264",
+      "board": "v10.1.1-iii",
+      "signal": "sine",
+      "permissive_mmio": true,
+      "trace_level": "uart-only"
+    },
+    {
+      "id": "native-latest",
+      "label": "Latest Local Build (from active checkout)",
+      "track": "native",
+      "use_latest": "standard",
+      "board": "v10.1.1-iii",
+      "signal": "sine",
+      "permissive_mmio": true,
+      "trace_level": "uart-only"
+    },
+    {
+      "id": "reconstruction-candidate",
+      "label": "Reconstruction / Hybrid Candidate (FW-REC-01 placeholder)",
+      "track": "reconstruction",
+      "config_path_key": "reconstruction_bin_path",
+      "board": "v10.1.1-iii",
+      "signal": "sine",
+      "permissive_mmio": true,
+      "trace_level": "uart-only",
+      "notes": "Reserved slot for FW-REC-01 reconstructed/hybrid C/C++ candidate binaries once supplied by Claude."
+    }
+  ]
+}
