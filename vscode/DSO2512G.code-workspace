@@ -25,7 +25,11 @@
       "path": "../local/checkouts/fw-dev-02"
     },
     {
-      "name": "Emulator (EMU-06 Preferred)",
+      "name": "Emulator (EMU-07 v0.1.0-rc1 Preferred)",
+      "path": "../local/checkouts/emu-07"
+    },
+    {
+      "name": "Emulator (EMU-06 Reference)",
       "path": "../local/checkouts/emu-06"
     },
     {

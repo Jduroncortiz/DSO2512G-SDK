@@ -8,11 +8,12 @@
 |---|---|---|
 | `C:\GitHub\DSO2512G-Firmware-public` | **Canonical published firmware repo** | `develop` @ `d0ab6a5` |
 | `C:\GitHub\DSO2512G-Firmware` | Preserved historical workspace (archive) | `develop` @ `9deb0b6` |
-| `C:\GitHub\DSO2512G-Emulator` | Canonical emulator repo (private remote) | `emu-06-checkpoint` @ `9b98bf5` |
-| `C:\GitHub\DSO2512G-SDK` | Canonical SDK repo (private remote) | `v0.1.0` |
+| `C:\GitHub\DSO2512G-Emulator` | Canonical emulator repo (private remote) | `v0.1.0-rc1` (EMU-07) @ `90e5132` |
+| `C:\GitHub\DSO2512G-SDK` | Canonical SDK repo (private remote) | `v0.1.0` candidate (pending `FW-REC-01`) |
 | `local/checkouts/fw-operator` | Editable operator firmware checkout | `operator/main` @ `9519bd3` |
 | `local/checkouts/fw-dev-03-r1-defect05-reference` | Accepted native reference | `d0ab6a5` |
-| `local/checkouts/emu-06` | Preferred isolated emulator checkout | `9b98bf5` |
+| `local/checkouts/emu-07` | Preferred isolated emulator checkout | `v0.1.0-rc1` @ `90e5132` |
+| `local/checkouts/emu-06` | Preserved previous emulator reference | `9b98bf5` |
 
 ## 2. Installation & Verification
 
@@ -42,6 +43,12 @@
 
 `config/launch.profiles.json` includes `factory-v205`, `stock-r8.1`, `native-defect05`, `native-latest`, and a reserved `reconstruction-candidate` slot. No separate reconstruction build architecture is invented — future `FW-REC-01` targets plug directly into existing Makefiles and `--firmware <checkout>` builds while keeping proprietary binaries local and gitignored.
 
+EMU-07's reconstruction tools (`dso_emu.debug.reconstruct`) are available directly from `local/checkouts/emu-07/src` (without duplicating them in the SDK):
+```powershell
+$env:PYTHONPATH = 'C:\GitHub\DSO2512G-SDK\local\checkouts\emu-07\src'
+C:\GitHub\DSO2512G-Emulator\.venv\Scripts\python.exe -c "import dso_emu.debug.reconstruct as r; print(dir(r))"
+```
+
 ## 5. Error Recovery
 
 - **Build fails:** read `local/artifacts/<failed_build_id>/build.log`, fix the C error, and rebuild. `Build_And_Run.bat` never launches stale firmware.
@@ -49,8 +56,8 @@
 - **Stale objects:** run `Clean_Build.bat`.
 - **Recover SDK source:** restore from `local/sdk-v0.1.0.bundle`.
 
-## 6. Open External Dependencies (Not Yet Delivered)
+## 6. Open External Dependencies & Limitations
 
-- **EMU-07:** not yet present in `C:\GitHub\DSO2512G-Emulator`; SDK currently uses **EMU-06 (`9b98bf5`)**.
-- **FW-REC-01:** not yet delivered in `files_dso\development\preservation\`.
+- **EMU-07 (`v0.1.0-rc1` @ `90e5132`):** integrated into `local/checkouts/emu-07` with INTC/IRQ delivery and `dso_emu.debug.reconstruct`. Limitations: emulation only (not physically qualified), no full-flash programming, and real USB hardware enumeration is out of scope.
+- **FW-REC-01:** not yet delivered in `files_dso\development\preservation\`. Definitive SDK `v0.1.0` tag publication remains deferred until `FW-REC-01` integration is complete.
 - **Independent-disk backup:** pending operator execution.
