@@ -23,6 +23,7 @@ Independent local development environment integrating the native C firmware (`DS
 
 ## Documentation
 
+- [Community Quickstart (Portable Setup)](QUICKSTART.md)
 - [Operator Development Guide](docs/OPERATOR_GUIDE.md)
 - [Hands-On First Modification Tutorial](docs/TUTORIAL_FIRST_MOD.md)
 - [Build Environment Audit](docs/BUILD_AUDIT.md)

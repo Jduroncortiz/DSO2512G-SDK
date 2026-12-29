@@ -21,8 +21,8 @@ Requirements from `toolchain.mk`, `BUILD_INSTRUCTIONS.md`, and `v10_firmware/Mak
 Complete native `v10_app` builds require the operator's pinned V2.0.5-III stock application body:
 - Expected size: `648,160` bytes (image minus 0x20-byte header)
 - Expected SHA-256: `34ea72acf71454fb8a9170666cfd148e84dbccf53305fc79a118c25b59f6be9a`
-- Local authorized source located (never moved or modified):
-  `C:\Projects\2026_06_Home_lab_electronics\data\native-tests\files_dso\development\preservation\SNAPSHOT_20261222T140846\stock_authoritative\DSO2512G_stock_v2.0.5-III_body.bin`
+- Local authorized source path (configured per operator in gitignored `local/sdk.config.json`, never moved or modified):
+  `<local-path-to-authorized-inputs>/DSO2512G_stock_v2.0.5-III_body.bin`
 
 Extracted build-time C tables (generated locally into gitignored paths, never distributed):
 1. `stock_derived/generated/lcd_init_seq.c` (`tools/extract_lcd_init.py`) — **required**
