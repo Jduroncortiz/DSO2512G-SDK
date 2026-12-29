@@ -5,8 +5,19 @@
   "revisions": [
     {
       "id": "emu-07",
-      "label": "EMU-07 v0.1.0-rc1 (preferred — INTC/IRQ delivery, reconstruction tools)",
+      "label": "EMU-07 v0.1.0-rc2 (preferred — community preview checkpoint, portable launcher)",
       "role": "accepted-release-candidate",
+      "branch": "main",
+      "tag": "v0.1.0-rc2",
+      "commit": "060c908298716fa8f7ef46948271a981b6077c27",
+      "checkout_path": "local/checkouts/emu-07",
+      "usb_tcp_default_host": "127.0.0.1",
+      "usb_tcp_default_port": 15120
+    },
+    {
+      "id": "emu-07-rc1",
+      "label": "EMU-07 v0.1.0-rc1 (INTC/IRQ delivery, reconstruction tools)",
+      "role": "reference",
       "branch": "feature/emu-07-v010-stabilization",
       "tag": "v0.1.0-rc1",
       "commit": "90e5132b0f2a1b44ff520fc3764deeb5da56df52",

@@ -25,9 +25,16 @@
 
 ```text
 <workspace>/
-├── DSO2512G-Firmware/   # https://github.com/Jduroncortiz/DSO2512G-Firmware (develop)
-├── DSO2512G-Emulator/   # DSO2512G-Emulator (v0.1.0-rc1 @ 90e5132)
-└── DSO2512G-SDK/        # DSO2512G-SDK (this repo)
+├── DSO2512G-Firmware/   # https://github.com/Jduroncortiz/DSO2512G-Firmware (develop @ d0ab6a5)
+├── DSO2512G-Emulator/   # https://github.com/Jduroncortiz/DSO2512G-Emulator (main @ v0.1.0-rc2 / 060c908)
+└── DSO2512G-SDK/        # https://github.com/Jduroncortiz/DSO2512G-SDK (main)
+```
+
+Clone all three side-by-side (ordinary `git clone`, no feature branch flag needed):
+```powershell
+git clone -b develop https://github.com/Jduroncortiz/DSO2512G-Firmware.git
+git clone https://github.com/Jduroncortiz/DSO2512G-Emulator.git
+git clone https://github.com/Jduroncortiz/DSO2512G-SDK.git
 ```
 
 ## 4. Install the Emulator Environment (Windows)
@@ -44,20 +51,23 @@ powershell -ExecutionPolicy Bypass -File setup_windows.ps1
 
 ## 5. Initialize the SDK Workspace
 
+On a fresh clone, create the gitignored `local` directory before copying the template config:
+
 ```powershell
 cd DSO2512G-SDK
+New-Item -ItemType Directory -Force -Path local | Out-Null
 copy config\sdk.config.example.json local\sdk.config.json
 ```
 
 Edit `local\sdk.config.json` (gitignored) to point to:
-- `firmware_checkout`: your local firmware checkout (e.g., `../DSO2512G-Firmware`)
-- `emulator_checkout`: your local emulator checkout (e.g., `../DSO2512G-Emulator`)
+- `firmware_checkout`: `../DSO2512G-Firmware` (`develop` @ `d0ab6a5`)
+- `emulator_checkout`: `../DSO2512G-Emulator` (`main` @ `v0.1.0-rc2`)
 - `emulator_python`: `../DSO2512G-Emulator/.venv/Scripts/python.exe`
 - `xpack_gcc_dir`: extracted `xpack-arm-none-eabi-gcc-14.2.1-1.1` directory
 - `build_tools_dir`: extracted `xpack-windows-build-tools-4.4.1-3` directory
-- `stock_body_path`: path to **your own legally obtained** V2.0.5-III application body
+- `stock_body_path`: path to **your own legally obtained** V2.0.5-III application body (`648,160 B`, SHA-256 `34ea72acf71454fb8a9170666cfd148e84dbccf53305fc79a118c25b59f6be9a`)
 
-Verify setup:
+Verify setup **before** running `Build_And_Run.bat`:
 ```powershell
 powershell -ExecutionPolicy Bypass -File Setup_Development.ps1 -CheckOnly
 ```
@@ -85,6 +95,12 @@ powershell -ExecutionPolicy Bypass -File Setup_Development.ps1 -CheckOnly
 # Launch GUI via verified profile
 python scripts\run_emulator.py --profile native-defect05 --gui
 python scripts\run_emulator.py --profile factory-v205 --gui
+
+# Or launch factory V2.0.5-III directly via Emulator batch file:
+#   Without NOR image (uses blank 0xFF flash):
+..\DSO2512G-Emulator\Launch_Factory_V205.bat "<path-to-stock-body.bin>"
+#   With user-supplied 4 MiB SPI0 NOR image:
+..\DSO2512G-Emulator\Launch_Factory_V205.bat "<path-to-stock-body.bin>" "<path-to-nor-4MiB.bin>"
 
 # Headless run with virtual signal, screenshot, and trace export
 python scripts\run_emulator.py --profile native-defect05 --signal sine --max-insns 4000000 --screenshot local\logs\screen.ppm --trace-txt local\logs\trace.txt
