@@ -106,7 +106,7 @@ python scripts\run_emulator.py --profile native-defect05 --signal sine --max-ins
 
 - **`arm-none-eabi-gcc not found`:** check `xpack_gcc_dir` in `local\sdk.config.json` and re-run `Setup_Development.ps1 -CheckOnly`.
 - **Stock body SHA-256 mismatch:** verify you supplied the 648,160-byte application *body* (without the 0x20-byte image header).
-- **`EMU` Launch_Factory_V205.bat fails on another PC:** that convenience script in `v0.1.0-rc1` contains local author paths; use `python scripts\run_emulator.py --profile factory-v205 --gui` or pass the path directly to `python -m dso_emu <your-stock-body.bin> --permissive-mmio --gui`.
+- **`Launch_Factory_V205.bat` reports no stock binary configured:** pass `"<path-to-stock-body.bin>"` (and optionally `"<4MiB-nor.bin>"`) as arguments, or set `STOCK_BIN` (and optionally `NOR_BIN`) in `local\paths.bat` (gitignored).
 - **Stale object errors:** run `.\Clean_Build.bat`.
 
 ## 10. Known Limitations
